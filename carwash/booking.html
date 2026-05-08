@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Wash – SparkleWash</title>
+<link rel="stylesheet" href="/css/public.css">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a href="/index.html" class="nav-brand">🚗 SparkleWash</a>
+  <div class="nav-links"><a href="/index.html">Home</a><a href="/about.html">About</a><a href="/services.html">Services</a><a href="/booking.html" style="color:var(--primary)">Book Now</a><a href="/contact.html">Contact</a></div>
+  <div class="nav-auth"><a href="/login.html" class="btn-outline">Login</a><a href="/register.html" class="btn-primary">Get Started</a></div>
+  <button class="nav-toggle" onclick="document.getElementById('navMobile').classList.toggle('open')">☰</button>
+</div><div class="nav-mobile" id="navMobile"><a href="/index.html">Home</a><a href="/about.html">About</a><a href="/services.html">Services</a><a href="/booking.html">Book Now</a><a href="/contact.html">Contact</a><a href="/login.html">Login</a></div></nav>
+
+<div style="min-height:100vh;padding-top:5rem;background:linear-gradient(135deg,#eff6ff,#f0fdf4);display:flex;align-items:flex-start;justify-content:center;padding:5rem 1rem 3rem">
+<div style="width:100%;max-width:600px">
+  <div style="text-align:center;margin-bottom:2rem">
+    <span class="section-tag">Online Booking</span>
+    <h1 style="font-size:2.2rem;font-weight:900;color:var(--dark);margin:.75rem 0">Book Your Car Wash</h1>
+    <p style="color:var(--gray)">Fill in the form and we'll confirm your appointment shortly.</p>
+  </div>
+
+  <div id="notLoggedIn" style="display:none" class="auth-box" style="margin-bottom:1.5rem">
+    <div class="alert alert-error">Please <a href="/login.html" style="color:var(--primary);font-weight:700">login</a> or <a href="/register.html" style="color:var(--primary);font-weight:700">register</a> to book a wash.</div>
+  </div>
+
+  <div id="bookingFormWrap" class="auth-box">
+    <div id="alertBox"></div>
+    <form id="bookingForm">
+      <div class="form-group">
+        <label>Select Service *</label>
+        <select name="service_id" required id="serviceSelect">
+          <option value="">-- Choose a service --</option>
+        </select>
+      </div>
+      <div id="servicePriceInfo" style="display:none;background:var(--primary-light);color:var(--primary);padding:.6rem 1rem;border-radius:var(--radius-sm);margin-bottom:1rem;font-size:.9rem"></div>
+      <div class="form-group">
+        <label>Preferred Date *</label>
+        <input type="date" name="booking_date" required id="bookingDate" min="">
+      </div>
+      <div class="form-group">
+        <label>Preferred Time</label>
+        <select name="booking_time">
+          <option value="">-- Select time slot --</option>
+          <option>08:00</option><option>09:00</option><option>10:00</option>
+          <option>11:00</option><option>12:00</option><option>13:00</option>
+          <option>14:00</option><option>15:00</option><option>16:00</option>
+          <option>17:00</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Vehicle *</label>
+        <select name="vehicle_id" required id="vehicleSelect">
+          <option value="">-- Select vehicle --</option>
+        </select>
+      </div>
+      <div id="addVehicleLink" style="margin:-0.75rem 0 1.25rem;font-size:.85rem;display:none">
+        <a href="/app.html#/vehicles" style="color:var(--primary);font-weight:600">+ Add a new vehicle</a>
+      </div>
+      <div class="form-group">
+        <label>Additional Notes</label>
+        <textarea name="notes" placeholder="Any special requests or notes..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary btn-full" id="submitBtn">Confirm Booking</button>
+    </form>
+  </div>
+</div>
+</div>
+
+<script>
+const token = localStorage.getItem('cw_token');
+const user  = JSON.parse(localStorage.getItem('cw_user')||'null');
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('bookingDate').min = today;
+
+if (!token || !user) {
+  document.getElementById('bookingFormWrap').innerHTML = `
+    <div style="text-align:center;padding:1.5rem 0">
+      <div style="font-size:3rem;margin-bottom:1rem">🔒</div>
+      <h3 style="margin-bottom:.5rem">Login Required</h3>
+      <p style="color:var(--gray);margin-bottom:1.5rem">You need to be logged in to book a wash.</p>
+      <a href="/login.html" class="btn-primary" style="margin-right:.75rem">Login</a>
+      <a href="/register.html" class="btn-outline">Register</a>
+    </div>`;
+} else {
+  // Load services
+  fetch('/api/services?active=1').then(r=>r.json()).then(services=>{
+    const sel = document.getElementById('serviceSelect');
+    services.forEach(s=>{
+      const opt = document.createElement('option');
+      opt.value = s.id; opt.textContent = `${s.service_name} — KES ${s.price.toLocaleString()} (~${s.duration_minutes} min)`;
+      opt.dataset.price = s.price; opt.dataset.desc = s.description||'';
+      sel.appendChild(opt);
+    });
+  });
+
+  document.getElementById('serviceSelect').addEventListener('change', e=>{
+    const opt = e.target.selectedOptions[0];
+    const info = document.getElementById('servicePriceInfo');
+    if(opt && opt.value) {
+      info.style.display='block';
+      info.textContent = `💰 Price: KES ${Number(opt.dataset.price).toLocaleString()} | ${opt.dataset.desc}`;
+    } else { info.style.display='none'; }
+  });
+
+  // Load customer's vehicles
+  fetch('/api/customers',{headers:{Authorization:`Bearer ${token}`}})
+    .then(r=>r.json()).then(customers=>{
+      const cust = customers.find(c=>c.email===user.email);
+      if(!cust) { document.getElementById('addVehicleLink').style.display='block'; return; }
+      return fetch(`/api/vehicles?customer_id=${cust.id}`,{headers:{Authorization:`Bearer ${token}`}})
+        .then(r=>r.json()).then(vehicles=>{
+          const sel = document.getElementById('vehicleSelect');
+          if(vehicles.length===0){ document.getElementById('addVehicleLink').style.display='block'; }
+          vehicles.forEach(v=>{
+            const opt = document.createElement('option');
+            opt.value=v.id; opt.textContent=`${v.plate_number} — ${v.model||''} (${v.vehicle_type})`;
+            sel.appendChild(opt);
+          });
+          document.getElementById('addVehicleLink').style.display='block';
+        });
+    }).catch(()=>{ document.getElementById('addVehicleLink').style.display='block'; });
+
+  document.getElementById('bookingForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent='Booking...'; btn.disabled=true;
+    const fd = new FormData(e.target);
+    const data = Object.fromEntries(fd);
+
+    // Get customer id
+    const custsRes = await fetch('/api/customers',{headers:{Authorization:`Bearer ${token}`}});
+    const custs = await custsRes.json();
+    const cust = custs.find(c=>c.email===user.email);
+    if(!cust){ showAlert('error','Could not find your customer profile. Please contact support.'); btn.textContent='Confirm Booking'; btn.disabled=false; return; }
+    data.customer_id = cust.id;
+
+    const res = await fetch('/api/bookings',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const result = await res.json();
+    if(res.ok){
+      document.getElementById('bookingForm').innerHTML=`
+        <div style="text-align:center;padding:1.5rem 0">
+          <div style="font-size:4rem;margin-bottom:1rem">🎉</div>
+          <h3 style="margin-bottom:.5rem">Booking Confirmed!</h3>
+          <p style="color:var(--gray);margin-bottom:.5rem">Your booking #${result.id} has been received.</p>
+          <p style="color:var(--gray);margin-bottom:1.5rem">We'll confirm your appointment shortly. You can track it in your dashboard.</p>
+          <a href="/app.html#/bookings" class="btn-primary">View My Bookings</a>
+        </div>`;
+    } else {
+      showAlert('error', result.error||'Booking failed. Please try again.');
+      btn.textContent='Confirm Booking'; btn.disabled=false;
+    }
+  });
+}
+
+function showAlert(type,msg){
+  document.getElementById('alertBox').innerHTML=`<div class="alert alert-${type==='error'?'error':'success'}">${msg}</div>`;
+}
+</script>
+</body></html>

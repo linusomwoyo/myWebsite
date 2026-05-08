@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkleWash – Professional Car Wash</title>
+<link rel="stylesheet" href="/css/public.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+</head>
+<body>
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/index.html" class="nav-brand">🚗 SparkleWash</a>
+    <div class="nav-links">
+      <a href="/index.html">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/services.html">Services</a>
+      <a href="/booking.html">Book Now</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <div class="nav-auth">
+      <a href="/login.html" class="btn-outline">Login</a>
+      <a href="/register.html" class="btn-primary">Get Started</a>
+    </div>
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="/index.html">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/services.html">Services</a>
+    <a href="/booking.html">Book Now</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/login.html">Login</a>
+    <a href="/register.html">Register</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ Professional Car Wash Services</div>
+    <h1>Your Car Deserves<br><span class="gradient-text">The Best Care</span></h1>
+    <p>Premium car wash and detailing services that make your vehicle shine. Book online, track your wash, and enjoy a spotless result every time.</p>
+    <div class="hero-actions">
+      <a href="/booking.html" class="btn-primary btn-lg">Book a Wash</a>
+      <a href="/services.html" class="btn-ghost btn-lg">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>5,000+</strong><span>Happy Customers</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>12,000+</strong><span>Cars Washed</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>4.9★</strong><span>Average Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-card">
+      <div class="hero-card-icon">🚗</div>
+      <h3>Quick Booking</h3>
+      <p>Choose a service, pick a time, done!</p>
+      <a href="/booking.html" class="btn-primary" style="width:100%;text-align:center;">Book Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Services</span>
+      <h2>Everything Your Car Needs</h2>
+      <p>From a quick exterior rinse to a full premium detail — we have a package for every need and budget.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <div class="service-card skeleton"></div>
+      <div class="service-card skeleton"></div>
+      <div class="service-card skeleton"></div>
+      <div class="service-card skeleton"></div>
+    </div>
+    <div class="text-center mt-2">
+      <a href="/services.html" class="btn-outline btn-lg">See All Services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">How It Works</span>
+      <h2>3 Simple Steps to a Clean Car</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">📱</div>
+        <h3>Book Online</h3>
+        <p>Select your service, pick a convenient date and time, and provide your vehicle details. Takes less than 2 minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">🧽</div>
+        <h3>We Wash Your Car</h3>
+        <p>Our professional team handles everything. Track the status in real time through your customer dashboard.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">✨</div>
+        <h3>Drive Away Sparkling</h3>
+        <p>Pay conveniently via cash, mobile money, or card and receive a digital receipt. Your car is ready to impress!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-content">
+        <span class="section-tag">Why Choose Us</span>
+        <h2>We Go the Extra Mile for Your Vehicle</h2>
+        <div class="why-list">
+          <div class="why-item"><span class="why-icon">✅</span><div><strong>Eco-Friendly Products</strong><p>We use biodegradable soaps and water-saving techniques to protect the environment.</p></div></div>
+          <div class="why-item"><span class="why-icon">✅</span><div><strong>Trained Professionals</strong><p>Every team member is trained and certified in the latest car care techniques.</p></div></div>
+          <div class="why-item"><span class="why-icon">✅</span><div><strong>Loyalty Rewards</strong><p>Earn points on every wash and redeem them for free services and discounts.</p></div></div>
+          <div class="why-item"><span class="why-icon">✅</span><div><strong>100% Satisfaction</strong><p>Not happy? We'll rewash your vehicle for free — no questions asked.</p></div></div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div class="why-badges">
+          <div class="badge-item"><div class="badge-icon">🏆</div><span>Award Winning</span></div>
+          <div class="badge-item"><div class="badge-icon">🌿</div><span>Eco Friendly</span></div>
+          <div class="badge-item"><div class="badge-icon">⚡</div><span>Fast Service</span></div>
+          <div class="badge-item"><div class="badge-icon">🔒</div><span>Secure Payment</span></div>
+          <div class="badge-item"><div class="badge-icon">⭐</div><span>5-Star Rated</span></div>
+          <div class="badge-item"><div class="badge-icon">💎</div><span>Premium Quality</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIPS -->
+<section class="section bg-dark">
+  <div class="container">
+    <div class="section-header light">
+      <span class="section-tag-light">Memberships</span>
+      <h2>Save More with a Plan</h2>
+      <p>Get unlimited washes and exclusive perks with our membership plans.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-badge">🥈 Silver</div>
+        <div class="plan-price">KES 2,500<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✓ 4 Basic Washes/month</li>
+          <li>✓ 10% discount on extras</li>
+          <li>✓ Priority booking</li>
+          <li>✓ Loyalty points 1.5×</li>
+        </ul>
+        <a href="/register.html" class="btn-outline-white">Get Silver</a>
+      </div>
+      <div class="plan-card plan-featured">
+        <div class="plan-popular">Most Popular</div>
+        <div class="plan-badge">🥇 Gold</div>
+        <div class="plan-price">KES 4,500<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✓ 8 Full Washes/month</li>
+          <li>✓ 20% discount on all services</li>
+          <li>✓ Priority booking</li>
+          <li>✓ Loyalty points 2×</li>
+          <li>✓ Free air freshener</li>
+        </ul>
+        <a href="/register.html" class="btn-primary">Get Gold</a>
+      </div>
+      <div class="plan-card">
+        <div class="plan-badge">💎 Platinum</div>
+        <div class="plan-price">KES 8,000<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✓ Unlimited Washes</li>
+          <li>✓ 30% discount on all services</li>
+          <li>✓ VIP priority booking</li>
+          <li>✓ Loyalty points 3×</li>
+          <li>✓ Free monthly detail</li>
+          <li>✓ Dedicated account manager</li>
+        </ul>
+        <a href="/register.html" class="btn-outline-white">Get Platinum</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Testimonials</span>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"SparkleWash transformed my old dusty SUV into something that looks brand new. The team is professional and the online booking is so convenient!"</p>
+        <div class="testimonial-author"><strong>James Kariuki</strong><span>Gold Member</span></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"I've tried many car washes in the city but none come close to the quality and attention to detail here. My car always comes out spotless."</p>
+        <div class="testimonial-author"><strong>Grace Wanjiku</strong><span>Platinum Member</span></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"The loyalty points system is amazing! I've already earned two free washes. The mobile booking feature makes scheduling effortless."</p>
+        <div class="testimonial-author"><strong>Peter Odhiambo</strong><span>Silver Member</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container text-center">
+    <h2>Ready for a Sparkling Clean Car?</h2>
+    <p>Join thousands of happy customers and book your first wash today.</p>
+    <div class="cta-actions">
+      <a href="/booking.html" class="btn-primary btn-lg">Book Now — It's Free</a>
+      <a href="/register.html" class="btn-ghost btn-lg">Create Account</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">🚗 SparkleWash</div>
+        <p>Professional car wash and detailing services. We make your vehicle shine inside and out.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="/index.html">Home</a>
+        <a href="/about.html">About Us</a>
+        <a href="/services.html">Services</a>
+        <a href="/booking.html">Book a Wash</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Account</h4>
+        <a href="/login.html">Login</a>
+        <a href="/register.html">Register</a>
+        <a href="/app.html">Dashboard</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📍 123 Westlands Road, Nairobi</p>
+        <p>📞 +254 700 123 456</p>
+        <p>✉️ info@sparklewash.co.ke</p>
+        <p>🕐 Mon–Sat: 7am – 7pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 SparkleWash. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navMobile').classList.toggle('open');
+}
+
+// Load featured services
+fetch('/api/services?active=1')
+  .then(r => r.json())
+  .then(services => {
+    const icons = ['🧼','🪣','✨','🔧','💎','🌟','⭕','🏆'];
+    const grid = document.getElementById('servicesGrid');
+    grid.innerHTML = services.slice(0,4).map((s, i) => `
+      <div class="service-card">
+        <div class="service-icon">${icons[i % icons.length]}</div>
+        <h3>${s.service_name}</h3>
+        <p>${s.description || 'Professional service for your vehicle.'}</p>
+        <div class="service-footer">
+          <span class="service-price">KES ${s.price.toLocaleString()}</span>
+          <span class="service-duration">~${s.duration_minutes} min</span>
+        </div>
+        <a href="/booking.html" class="service-book">Book Now →</a>
+      </div>
+    `).join('');
+  })
+  .catch(() => {
+    document.getElementById('servicesGrid').innerHTML = `
+      <div class="service-card"><div class="service-icon">🧼</div><h3>Basic Wash</h3><p>Exterior cleaning with premium soap.</p><div class="service-footer"><span class="service-price">KES 500</span></div></div>
+      <div class="service-card"><div class="service-icon">✨</div><h3>Full Wash</h3><p>Complete interior and exterior cleaning.</p><div class="service-footer"><span class="service-price">KES 1,200</span></div></div>
+      <div class="service-card"><div class="service-icon">💎</div><h3>Waxing</h3><p>Paint protection wax coat.</p><div class="service-footer"><span class="service-price">KES 1,000</span></div></div>
+      <div class="service-card"><div class="service-icon">🏆</div><h3>Premium Package</h3><p>Full wash + wax + polish package.</p><div class="service-footer"><span class="service-price">KES 3,500</span></div></div>
+    `;
+  });
+</script>
+</body>
+</html>
