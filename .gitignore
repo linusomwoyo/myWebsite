@@ -1,3 +1,6 @@
 .env
 messages.json
 node_modules/
+carwash.db
+*.db-shm
+*.db-wal

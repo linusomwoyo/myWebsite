@@ -1,14 +1,19 @@
 {
-  "name": "mywebsite-backend",
+  "name": "carwash-management-system",
   "version": "1.0.0",
-  "description": "Backend server for portfolio contact form",
-  "main": "server.js",
+  "description": "Car Wash Management System",
+  "main": "carwash-server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node carwash-server.js",
+    "dev": "node carwash-server.js"
   },
   "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
     "nodemailer": "^6.9.4"
   }
 }

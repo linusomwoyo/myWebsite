@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services – SparkleWash</title>
+<link rel="stylesheet" href="/css/public.css">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a href="/index.html" class="nav-brand">🚗 SparkleWash</a>
+  <div class="nav-links"><a href="/index.html">Home</a><a href="/about.html">About</a><a href="/services.html" style="color:var(--primary)">Services</a><a href="/booking.html">Book Now</a><a href="/contact.html">Contact</a></div>
+  <div class="nav-auth"><a href="/login.html" class="btn-outline">Login</a><a href="/register.html" class="btn-primary">Get Started</a></div>
+  <button class="nav-toggle" onclick="document.getElementById('navMobile').classList.toggle('open')">☰</button>
+</div><div class="nav-mobile" id="navMobile"><a href="/index.html">Home</a><a href="/about.html">About</a><a href="/services.html">Services</a><a href="/booking.html">Book Now</a><a href="/contact.html">Contact</a><a href="/login.html">Login</a><a href="/register.html">Register</a></div></nav>
+
+<div style="padding-top:5rem;background:linear-gradient(135deg,#eff6ff,#f0fdf4);padding-bottom:3rem;text-align:center">
+  <div style="padding:3rem 1rem 0"><span class="section-tag">Our Services</span><h1 style="font-size:2.8rem;font-weight:900;color:var(--dark);margin:.75rem 0">Premium Car Care Services</h1><p style="color:var(--gray);font-size:1.1rem">Professional services for every vehicle and budget</p></div>
+</div>
+
+<section class="section"><div class="container">
+  <div id="servicesContainer" class="services-grid">
+    <div class="service-card skeleton"></div><div class="service-card skeleton"></div><div class="service-card skeleton"></div><div class="service-card skeleton"></div>
+  </div>
+</div></section>
+
+<section class="section bg-light"><div class="container">
+  <div class="section-header"><span class="section-tag">Vehicle Types</span><h2>We Service All Vehicles</h2></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;max-width:800px;margin:0 auto">
+    <div style="background:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center;border:1px solid var(--border)"><div style="font-size:2.5rem">🚗</div><strong>Sedan</strong></div>
+    <div style="background:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center;border:1px solid var(--border)"><div style="font-size:2.5rem">🚙</div><strong>SUV</strong></div>
+    <div style="background:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center;border:1px solid var(--border)"><div style="font-size:2.5rem">🛻</div><strong>Truck</strong></div>
+    <div style="background:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center;border:1px solid var(--border)"><div style="font-size:2.5rem">🏍️</div><strong>Motorcycle</strong></div>
+    <div style="background:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center;border:1px solid var(--border)"><div style="font-size:2.5rem">🚌</div><strong>Bus</strong></div>
+  </div>
+</div></section>
+
+<section class="cta-section"><div class="container text-center">
+  <h2>Ready to Book?</h2><p>Choose your service and schedule a time that works for you.</p>
+  <div class="cta-actions"><a href="/booking.html" class="btn-primary btn-lg">Book a Service</a><a href="/register.html" class="btn-ghost btn-lg">Create Account</a></div>
+</div></section>
+
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div class="footer-brand"><div class="footer-logo">🚗 SparkleWash</div><p>Professional car wash and detailing services.</p></div>
+  <div class="footer-links"><h4>Quick Links</h4><a href="/index.html">Home</a><a href="/about.html">About Us</a><a href="/services.html">Services</a><a href="/booking.html">Book a Wash</a></div>
+  <div class="footer-links"><h4>Account</h4><a href="/login.html">Login</a><a href="/register.html">Register</a></div>
+  <div class="footer-contact"><h4>Contact Us</h4><p>📍 123 Westlands Road, Nairobi</p><p>📞 +254 700 123 456</p></div>
+</div><div class="footer-bottom"><p>© 2024 SparkleWash. All rights reserved.</p></div></div></footer>
+
+<script>
+const icons = ['🧼','🪣','✨','🔧','💎','🌟','⭕','🏆'];
+fetch('/api/services?active=1').then(r=>r.json()).then(services=>{
+  document.getElementById('servicesContainer').innerHTML = services.map((s,i)=>`
+    <div class="service-card">
+      <div class="service-icon">${icons[i%icons.length]}</div>
+      <h3>${s.service_name}</h3>
+      <p>${s.description||'Professional vehicle care service.'}</p>
+      <div class="service-footer">
+        <span class="service-price">KES ${s.price.toLocaleString()}</span>
+        <span class="service-duration">~${s.duration_minutes} min</span>
+      </div>
+      <a href="/booking.html" class="service-book">Book Now →</a>
+    </div>
+  `).join('');
+});
+</script>
+</body></html>
